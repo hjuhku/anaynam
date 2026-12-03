@@ -2,7 +2,7 @@
  * Excuse Log View (ExcuseLogActivity.java conversion + Excuse History list)
  */
 
-import { addExcuseLog, getAllExcuses, getAllTasks } from '../storage.js';
+import { addExcuseLog, deleteExcuseLog, getAllExcuses, getAllTasks } from '../storage.js';
 import { escapeHtml, formatTimestamp } from '../dateUtil.js';
 import { showToast } from '../components/toast.js';
 
@@ -18,6 +18,11 @@ const REASONS = [
 export function renderExcuseLogView(container, ctx) {
   const incompleteTasks = getAllTasks().filter((t) => !t.completed);
   const logs = getAllExcuses();
+  const reasons = [...new Set([...REASONS, ...logs.map((log) => log.reason)])];
+  const countsByReason = reasons.map((reason) => ({
+    reason,
+    count: logs.filter((log) => log.reason === reason).length
+  }));
 
   container.innerHTML = `
     <div class="page-header">
@@ -67,7 +72,12 @@ export function renderExcuseLogView(container, ctx) {
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 14px; font-size:1.1rem; font-weight:800;">Recent Excuse History (${logs.length})</h2>
+        <h2 style="margin:0 0 10px; font-size:1.1rem; font-weight:800;">Excuse History (${logs.length})</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+          ${countsByReason.map(({ reason, count }) => `
+            <span class="priority-badge priority-medium">${escapeHtml(reason)}: ${count}</span>
+          `).join('')}
+        </div>
         <div id="excuse-history-list">
           ${logs.length === 0
             ? `<div class="empty-state" style="border:none;"><p>No excuses logged yet — keep crushing today's tasks!</p></div>`
@@ -78,8 +88,9 @@ export function renderExcuseLogView(container, ctx) {
                   <span class="priority-badge priority-medium">${escapeHtml(log.reason)}</span>
                 </div>
                 ${log.note ? `<p style="margin:6px 0 0; font-size:0.88rem;">${escapeHtml(log.note)}</p>` : ''}
-                <div style="margin-top:6px; font-size:0.78rem; color:var(--text-gray);">
-                  ${formatTimestamp(log.timestamp)}
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+                  <span style="font-size:0.78rem; color:var(--text-gray);">${formatTimestamp(log.timestamp)}</span>
+                  <button type="button" class="btn btn-outline-red btn-sm" data-delete-excuse="${log.id}">Delete</button>
                 </div>
               </div>
             `).join('')}
@@ -90,6 +101,13 @@ export function renderExcuseLogView(container, ctx) {
 
   container.querySelector('[data-back]').addEventListener('click', () => ctx.navigate('more'));
   container.querySelector('#excuse-to-ai-btn').addEventListener('click', () => ctx.navigate('ai-coach'));
+  container.querySelectorAll('[data-delete-excuse]').forEach((button) => {
+    button.addEventListener('click', () => {
+      deleteExcuseLog(Number(button.dataset.deleteExcuse));
+      showToast('Excuse log deleted', 'info');
+      renderExcuseLogView(container, ctx);
+    });
+  });
 
   container.querySelector('#excuse-page-form').addEventListener('submit', (e) => {
     e.preventDefault();

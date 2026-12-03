@@ -4,13 +4,13 @@
  * 7-day history chart, and AI procrastination diagnosis.
  */
 
-import { getLast7DayScores } from '../streakService.js';
+import { getMananaScore } from '../streakService.js';
 import { drawHistoryLineChart, drawMananaGauge } from '../charts.js';
 import { analyzeHabits } from '../aiCoach.js';
 import { escapeHtml } from '../dateUtil.js';
 
 export function renderMananaMeterView(container, ctx) {
-  const { scores, todayScore, classification } = getLast7DayScores();
+  const { scores, score, classification } = getMananaScore();
   const ai = analyzeHabits();
 
   container.innerHTML = `
@@ -26,12 +26,12 @@ export function renderMananaMeterView(container, ctx) {
 
     <div class="meter-layout">
       <div class="card gauge-wrapper">
-        <canvas id="manana-gauge-canvas" class="gauge-canvas" aria-label="Mañana Meter Gauge"></canvas>
+        <canvas id="manana-gauge-canvas" class="gauge-canvas ${score === null ? 'hidden' : ''}" aria-label="Mañana Meter Gauge"></canvas>
         <h2 style="margin:6px 0 4px; font-size:1.3rem; font-weight:800;">${classification.headline}</h2>
-        <div style="font-size:0.9rem; color:var(--text-gray);">Mañana Level (Today Score: ${todayScore}%)</div>
+        <div style="font-size:0.9rem; color:var(--text-gray);">Mañana Level (7-day score: ${score === null ? 'No data' : `${score}%`})</div>
         <div class="meter-level-big" style="color:${classification.colorVar};">${classification.level}</div>
         <p style="margin:0 0 14px; color:var(--text-dark);">${classification.subtext}</p>
-        ${todayScore < 66 ? `
+        ${score !== null && score < 66 ? `
           <button type="button" id="meter-today-only-btn" class="btn btn-primary btn-sm">
             Open Today Only Mode
           </button>
@@ -40,7 +40,7 @@ export function renderMananaMeterView(container, ctx) {
 
       <div class="card">
         <h2 style="margin:0 0 6px; font-size:1.15rem; font-weight:800;">History (Last 7 days)</h2>
-        <p style="margin:0 0 12px; font-size:0.85rem; color:var(--text-gray);">Daily completion score (0–100%). Days with no tasks default to 50%.</p>
+        <p style="margin:0 0 12px; font-size:0.85rem; color:var(--text-gray);">Completed tasks ÷ scheduled tasks for each day. Days with no tasks are marked no data.</p>
         <canvas id="manana-history-canvas" class="chart-canvas" aria-label="7-Day Mañana Meter History Chart"></canvas>
       </div>
     </div>
@@ -64,7 +64,7 @@ export function renderMananaMeterView(container, ctx) {
 
   // Draw canvases after layout settles
   requestAnimationFrame(() => {
-    drawMananaGauge(container.querySelector('#manana-gauge-canvas'), todayScore);
+    if (score !== null) drawMananaGauge(container.querySelector('#manana-gauge-canvas'), score);
     drawHistoryLineChart(container.querySelector('#manana-history-canvas'), scores);
   });
 }

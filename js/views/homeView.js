@@ -4,7 +4,7 @@
 
 import { getTasksByDate, getPrefs } from '../storage.js';
 import { currentTimeHHmm, getTimeGreeting, today, escapeHtml } from '../dateUtil.js';
-import { syncStreakWithToday, getMananaHomeLabel } from '../streakService.js';
+import { syncStreakWithToday, getMananaScore } from '../streakService.js';
 import { buildProgressRingSvg } from '../charts.js';
 import { analyzeHabits } from '../aiCoach.js';
 import { createTaskCard } from '../components/taskCard.js';
@@ -19,8 +19,9 @@ export function renderHomeView(container, ctx) {
   const percent = total === 0 ? 0 : Math.round((done * 100) / total);
 
   const streak = syncStreakWithToday();
-  const mananaLabel = getMananaHomeLabel(streak);
+  const mananaLabel = getMananaScore().classification.level.toUpperCase();
   const prefs = getPrefs();
+  const goalTarget = Math.min(prefs.dailyGoal, total);
   const aiInsight = analyzeHabits();
 
   container.innerHTML = `
@@ -39,10 +40,14 @@ export function renderHomeView(container, ctx) {
         <div>
           <h2 style="margin:0; font-size:1.1rem; font-weight:800;">Today's Progress</h2>
           <p style="margin:6px 0 0; color:var(--text-gray); font-size:0.95rem;">
-            ${done} of ${total} completed
+            ${done} of ${total} scheduled tasks completed
           </p>
           <p style="margin:6px 0 0; color:var(--maroon); font-size:0.82rem; font-weight:700;">
-            ${done >= prefs.dailyGoal ? '🎉 Daily goal reached!' : `${Math.max(0, prefs.dailyGoal - done)} more to reach daily goal`}
+            ${total === 0
+              ? `0 of ${prefs.dailyGoal} goal tasks`
+              : done >= goalTarget
+                ? `🎉 ${done} of ${goalTarget} goal tasks — goal reached!`
+                : `${done} of ${goalTarget} goal tasks`}
           </p>
         </div>
         <div class="progress-ring-wrap">
@@ -59,7 +64,7 @@ export function renderHomeView(container, ctx) {
         </div>
         <div id="card-manana-link" class="card card-interactive metric-mini-card" role="button" tabindex="0" title="Open Mañana Meter">
           <div class="metric-emoji" aria-hidden="true">📈</div>
-          <div class="metric-value" style="color:${mananaLabel === 'LOW' ? 'var(--green-dark)' : 'var(--red-dark)'};">${mananaLabel}</div>
+          <div class="metric-value" style="color:${mananaLabel === 'LOW' ? 'var(--green-dark)' : mananaLabel === 'MEDIUM' ? 'var(--gold-dark)' : mananaLabel === 'NO DATA' ? 'var(--text-gray)' : 'var(--red-dark)'};">${mananaLabel}</div>
           <div class="metric-label">MAÑANA</div>
         </div>
       </div>

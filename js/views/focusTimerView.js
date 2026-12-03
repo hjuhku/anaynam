@@ -64,14 +64,14 @@ function playCompletionChime() {
 }
 
 function notifyFinish() {
-  playCompletionChime();
   const prefs = getPrefs();
+  if (prefs.focusReminders) playCompletionChime();
   const msg = timerState.selectedTaskName
     ? `Focus session complete for "${timerState.selectedTaskName}"!`
     : "Time's up! Focus session complete.";
-  showToast(msg, 'success', 4500);
+  if (prefs.focusReminders) showToast(msg, 'success', 4500);
 
-  if (prefs.notifications && 'Notification' in window && Notification.permission === 'granted') {
+  if (prefs.focusReminders && prefs.notifications && 'Notification' in window && Notification.permission === 'granted') {
     new Notification('ANAYNAM Focus Timer', { body: msg, icon: 'assets/img/logo-icon.png' });
   }
 }

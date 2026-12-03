@@ -2,7 +2,7 @@
  * Stats & Streak Calendar View (StatsFragment.java conversion)
  */
 
-import { getAllTasks } from '../storage.js';
+import { getAllTasks, getPrefs } from '../storage.js';
 import { formatDbDate, startOfCurrentWeekMillis } from '../dateUtil.js';
 import { syncStreakWithToday } from '../streakService.js';
 
@@ -13,10 +13,12 @@ const MONTH_NAMES = [
 
 export function renderStatsView(container) {
   const allTasks = getAllTasks();
+  const dailyGoal = getPrefs().dailyGoal;
   const weekStart = startOfCurrentWeekMillis();
 
   let completedThisWeek = 0;
   let totalDone = 0;
+  let onTimeDone = 0;
   const totalPerDate = {};
   const completedPerDate = {};
 
@@ -29,13 +31,21 @@ export function renderStatsView(container) {
     }
     if (t.completed) {
       totalDone++;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(t.date || '')) {
+        const [year, month, day] = t.date.split('-').map(Number);
+        const hasDeadline = /^\d{2}:\d{2}$/.test(t.deadline || '');
+        const deadline = hasDeadline
+          ? new Date(year, month - 1, day, ...t.deadline.split(':').map(Number)).getTime()
+          : new Date(year, month - 1, day + 1).getTime();
+        if (Number(t.completedAt) > 0 && Number(t.completedAt) < deadline) onTimeDone++;
+      }
       if ((t.completedAt || 0) >= weekStart) {
         completedThisWeek++;
       }
     }
   });
 
-  const onTimeRate = allTasks.length === 0 ? 0 : Math.round((totalDone * 100) / allTasks.length);
+  const onTimeRate = totalDone === 0 ? 0 : Math.round((onTimeDone * 100) / totalDone);
   const streak = syncStreakWithToday();
 
   const now = new Date();
@@ -59,18 +69,19 @@ export function renderStatsView(container) {
     const total = totalPerDate[dbDate] || 0;
     const done = completedPerDate[dbDate] || 0;
     const isToday = day === todayDay;
-    const isAllDone = total > 0 && done === total;
-    const isSoftGreen = !isAllDone && (done > 0 || isToday);
+    const required = Math.min(dailyGoal, total);
+    const isGoalMet = total > 0 && done >= required;
+    const isSoftGreen = !isGoalMet && (done > 0 || isToday);
 
     const classes = [
       'cal-cell',
-      isAllDone ? 'cal-cell--done' : '',
+      isGoalMet ? 'cal-cell--done' : '',
       isSoftGreen ? 'cal-cell--partial' : '',
       isToday ? 'cal-cell--today' : ''
     ].filter(Boolean).join(' ');
 
-    const title = total > 0 ? `${dbDate}: ${done}/${total} completed` : dbDate;
-    cellsHtml += `<div class="${classes}" title="${title}">${isAllDone ? '✓' : day}</div>`;
+    const title = total > 0 ? `${dbDate}: ${done}/${required} daily goal tasks` : dbDate;
+    cellsHtml += `<div class="${classes}" title="${title}">${isGoalMet ? '✓' : day}</div>`;
   }
 
   container.innerHTML = `
@@ -108,7 +119,7 @@ export function renderStatsView(container) {
       </div>
 
       <div class="calendar-legend">
-        <span><span class="legend-dot" style="background:var(--green);"></span>All day's tasks completed (✓)</span>
+        <span><span class="legend-dot" style="background:var(--green);"></span>Daily goal met (streak day)</span>
         <span><span class="legend-dot" style="background:var(--green-soft); border:1px solid var(--green);"></span>In progress / Today</span>
       </div>
     </div>

@@ -9,6 +9,8 @@ import { showToast } from '../components/toast.js';
 
 export function renderSettingsView(container, ctx) {
   const prefs = getPrefs();
+  const notificationsEnabled = prefs.notifications &&
+    'Notification' in window && Notification.permission === 'granted';
 
   container.innerHTML = `
     <div class="page-header">
@@ -28,7 +30,7 @@ export function renderSettingsView(container, ctx) {
         <img src="assets/img/fr.png" alt="" />
         <div>
           <strong>Focus Reminders</strong>
-          <div style="font-size:0.82rem; color:var(--text-gray);">Show overdue &amp; focus session prompts</div>
+          <div style="font-size:0.82rem; color:var(--text-gray);">Play a sound and notify when a focus timer ends</div>
         </div>
       </div>
       <label class="switch" aria-label="Focus Reminders">
@@ -57,11 +59,11 @@ export function renderSettingsView(container, ctx) {
         <img src="assets/img/notifications.png" alt="" />
         <div>
           <strong>Notifications</strong>
-          <div style="font-size:0.82rem; color:var(--text-gray);">Browser alerts when Focus Timer finishes</div>
+          <div style="font-size:0.82rem; color:var(--text-gray);">Browser alerts at task start times and deadlines</div>
         </div>
       </div>
       <label class="switch" aria-label="Notifications">
-        <input id="toggle-notifications" type="checkbox" ${prefs.notifications ? 'checked' : ''} />
+        <input id="toggle-notifications" type="checkbox" ${notificationsEnabled ? 'checked' : ''} />
         <span class="switch-slider"></span>
       </label>
     </div>
@@ -112,9 +114,30 @@ export function renderSettingsView(container, ctx) {
   });
 
   container.querySelector('#toggle-notifications').addEventListener('change', async (e) => {
-    const enabled = e.target.checked;
-    if (enabled && 'Notification' in window && Notification.permission === 'default') {
-      await Notification.requestPermission();
+    let enabled = e.target.checked;
+    if (enabled && !('Notification' in window)) {
+      enabled = false;
+      e.target.checked = false;
+      showToast('This browser does not support notifications', 'error');
+      return;
+    }
+    if (enabled && Notification.permission !== 'granted') {
+      let permission = Notification.permission;
+      if (permission === 'default') {
+        try {
+          permission = await Notification.requestPermission();
+        } catch (error) {
+          e.target.checked = false;
+          showToast(`Could not request notification permission: ${error.message}`, 'error');
+          return;
+        }
+      }
+      if (permission !== 'granted') {
+        enabled = false;
+        e.target.checked = false;
+        showToast('Notification permission was not granted', 'error');
+        return;
+      }
     }
     updatePrefs({ notifications: enabled });
     showToast(`Notifications ${enabled ? 'enabled' : 'disabled'}`, 'info');
