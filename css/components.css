@@ -591,3 +591,258 @@
     max-width: none;
   }
 }
+
+/* Refined web controls */
+.card {
+  border: 1px solid #E3E8E3;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+  padding: 23px;
+}
+
+.card-sm {
+  padding: 16px;
+}
+
+.card-interactive {
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5CC;
+  box-shadow: 0 10px 24px rgba(29, 46, 34, 0.08);
+}
+
+.btn {
+  min-height: 42px;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.btn-sm {
+  min-height: 35px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+.btn-primary {
+  background: var(--maroon);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background: var(--maroon-dark);
+}
+
+.btn-secondary {
+  border: 1px solid #DDE3DD;
+  background: #FFFFFF;
+  color: #38443B;
+}
+
+.btn-secondary:hover {
+  border-color: #C5D0C6;
+  background: #F7F9F7;
+}
+
+.btn-outline-maroon {
+  border: 1px solid #D9C1C6;
+  background: #FFFFFF;
+  color: var(--maroon);
+}
+
+.btn-outline-maroon:hover {
+  border-color: var(--maroon);
+  background: #FBF6F7;
+}
+
+.btn-outline-red {
+  border-width: 1px;
+  border-radius: 9px;
+}
+
+.btn-gold {
+  border-radius: 9px;
+}
+
+.pill {
+  padding: 8px 14px;
+  border-color: #E0E5E0;
+  background: #FFFFFF;
+  font-size: 0.8rem;
+}
+
+.pill.active {
+  border-color: #F0E2E5;
+  background: #F5ECEE;
+  color: var(--maroon);
+}
+
+.task-list {
+  gap: 10px;
+}
+
+.task-item {
+  border-radius: 12px;
+}
+
+.task-foreground {
+  min-height: 72px;
+  border: 1px solid #E4E9E4;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: none;
+  padding: 15px 17px;
+}
+
+.task-foreground:hover {
+  background: #FFFFFF;
+  border-color: #CDD7CE;
+}
+
+.task-item--overdue .task-foreground {
+  border-color: #E8CBC8;
+}
+
+.task-status-box {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  border-width: 1.5px;
+  background: #FFFFFF;
+}
+
+.task-status-box--done {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.task-status-box--excused {
+  border-radius: 7px;
+}
+
+.task-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.task-meta {
+  gap: 7px;
+  font-size: 0.75rem;
+}
+
+.task-category-tag,
+.task-overdue-tag,
+.priority-badge {
+  border-radius: 6px;
+}
+
+.task-category-tag {
+  background: #F1F4F1;
+  color: #566259;
+  font-size: 0.69rem;
+}
+
+.task-actions {
+  gap: 7px;
+}
+
+.task-action-btn {
+  border-color: #E0E5E0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 0.72rem;
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  border: 1px solid #DDE4DE;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 11px 13px;
+  font-size: 0.88rem;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: #A8717C;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(122, 48, 64, 0.08);
+}
+
+.field-label {
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.form-group {
+  gap: 7px;
+}
+
+.switch-slider {
+  background: #C9D1CA;
+}
+
+.modal-backdrop {
+  background: rgba(25, 34, 27, 0.48);
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  max-width: 520px;
+  border: 1px solid #E3E8E3;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 70px rgba(22, 32, 25, 0.22);
+}
+
+.modal-close {
+  border-radius: 9px;
+  background: #F1F4F1;
+}
+
+.toast {
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(20, 33, 24, 0.18);
+}
+
+.empty-state {
+  border: 1px dashed #D6DED7;
+  border-radius: 13px;
+  background: #FBFCFB;
+}
+
+.more-row {
+  border: 1px solid #E3E8E3;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+.more-row:hover {
+  border-color: #C9D4CA;
+  box-shadow: 0 7px 20px rgba(26, 42, 30, 0.07);
+}
+
+@media (max-width: 639px) {
+  .card {
+    padding: 18px;
+  }
+
+  .task-foreground {
+    padding: 13px;
+  }
+
+  .task-actions {
+    border-color: #E6EAE6;
+  }
+}
