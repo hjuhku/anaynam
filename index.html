@@ -17,122 +17,148 @@
 </head>
 
 <body>
-  <!-- Splash Screen (SplashActivity conversion) -->
-  <section id="splash-screen" class="splash-screen" aria-label="Welcome to ANAYNAM">
-    <div class="splash-card">
-      <img src="assets/img/logo.png" alt="ANAYNAM Logo" class="splash-logo" />
-      <h1 class="splash-title">ANAYNAM</h1>
-      <p class="splash-tagline">TO DO BETTER</p>
-      <p class="splash-hero">Stop saying mañana.<br />Start today.</p>
-      <button id="btn-get-started" class="btn btn-primary btn-block" type="button">
-        Get Started &rarr;
-      </button>
-    </div>
+  <section id="splash-screen" class="landing-page" aria-label="Welcome to ANAYNAM">
+    <header class="landing-header">
+      <a class="landing-brand" href="./" aria-label="ANAYNAM home">
+        <img src="assets/img/logo-icon.png" alt="" />
+        <span>ANAYNAM</span>
+      </a>
+      <nav class="landing-nav" aria-label="Website">
+        <button type="button" class="landing-link" data-scroll-target="landing-features">How it works</button>
+        <span class="landing-nav-note">A calmer way to get things done</span>
+      </nav>
+      <button type="button" class="landing-nav-cta" data-scroll-target="landing-features">Explore ANAYNAM</button>
+    </header>
+
+    <main>
+      <section class="landing-hero">
+        <div class="landing-copy">
+          <div class="landing-eyebrow"><span></span> YOUR DAY, WITH INTENTION</div>
+          <h1>Make time for what <em>matters.</em></h1>
+          <p class="landing-lede">Turn good intentions into a clear plan. Organize your tasks, build a streak that means something, and learn what helps you follow through.</p>
+          <div class="landing-actions">
+            <button id="btn-get-started" class="btn btn-primary landing-primary-cta" type="button">
+              Open your workspace <span aria-hidden="true">&rarr;</span>
+            </button>
+            <span class="landing-action-note">Your tasks stay on this device.</span>
+          </div>
+          <div class="landing-proof">
+            <div><strong>Plan</strong><span>Make your next step clear</span></div>
+            <div><strong>Focus</strong><span>Give today your attention</span></div>
+            <div><strong>Reflect</strong><span>See how far you've come</span></div>
+          </div>
+        </div>
+
+        <div class="landing-visual" aria-label="Preview of the ANAYNAM workspace">
+          <div class="preview-orbit preview-orbit-one"></div>
+          <div class="preview-orbit preview-orbit-two"></div>
+          <div class="preview-window">
+            <div class="preview-window-bar">
+              <span class="preview-brand-mark">A</span>
+              <span class="preview-window-title">Your workspace</span>
+              <span class="preview-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="preview-content">
+              <div class="preview-greeting">
+                <div>                <span class="preview-kicker">A DAY WELL SPENT</span><strong>A little progress adds up.</strong></div>
+                <span class="preview-avatar">A</span>
+              </div>
+              <div class="preview-focus-card">
+                <div>
+                  <span class="preview-kicker">TODAY'S FOCUS</span>
+                  <strong>Keep your momentum</strong>
+                  <span class="preview-muted">2 of 4 goal tasks complete</span>
+                </div>
+                <div class="preview-progress" aria-label="50 percent complete"><span>50%</span></div>
+              </div>
+              <div class="preview-list-head"><strong>Up next</strong><span>View planner &rarr;</span></div>
+              <div class="preview-task"><span class="preview-check"></span><span><strong>Review your notes</strong><small>School &middot; 25 min</small></span><i></i></div>
+              <div class="preview-task"><span class="preview-check preview-check-done">✓</span><span><strong class="preview-complete">Morning walk</strong><small>Personal &middot; Complete</small></span><i class="preview-task-done"></i></div>
+              <div class="preview-insight"><span aria-hidden="true">✦</span><span><strong>Small steps count.</strong> Start with one task.</span></div>
+            </div>
+          </div>
+          <div class="preview-caption"><span></span> A clearer view of your day</div>
+        </div>
+      </section>
+
+      <section id="landing-features" class="landing-features" aria-labelledby="landing-features-title">
+        <div class="landing-section-heading">
+          <span class="landing-eyebrow">LESS OVERWHELM, MORE FOLLOW-THROUGH</span>
+          <h2 id="landing-features-title">A practical system for showing up.</h2>
+          <p>Everything you need to plan, focus, and learn from your habits—without the noise.</p>
+        </div>
+        <div class="landing-feature-grid">
+          <article class="landing-feature">
+            <span class="feature-index">01</span>
+            <div class="feature-icon feature-icon-planner" aria-hidden="true">▦</div>
+            <h3>Plan with a purpose</h3>
+            <p>Schedule tasks around your day, keep priorities visible, and know what deserves your attention next.</p>
+          </article>
+          <article class="landing-feature">
+            <span class="feature-index">02</span>
+            <div class="feature-icon feature-icon-focus" aria-hidden="true">◷</div>
+            <h3>Make focus feel doable</h3>
+            <p>Use a focus timer, break work into small steps, and get timely reminders while you work.</p>
+          </article>
+          <article class="landing-feature">
+            <span class="feature-index">03</span>
+            <div class="feature-icon feature-icon-insight" aria-hidden="true">↗</div>
+            <h3>Understand your patterns</h3>
+            <p>Track meaningful streaks, review your progress, and notice what tends to get in your way.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <a class="landing-brand landing-brand-footer" href="./"><img src="assets/img/logo-icon.png" alt="" /><span>ANAYNAM</span></a>
+      <span>Stop saying mañana. Start today.</span>
+      <span>IS107 Final Project &bull; BSIS 2B</span>
+    </footer>
   </section>
 
-  <!-- Main Web Application Shell (MainActivity conversion) -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Desktop & Tablet Sidebar -->
-    <aside class="sidebar" aria-label="Primary Navigation">
-      <a href="#home" class="sidebar-brand">
-        <img src="assets/img/logo-icon.png" alt="ANAYNAM icon" />
-        <div>
-          <div class="sidebar-brand-title">ANAYNAM</div>
-          <div class="sidebar-brand-tagline">TO DO BETTER</div>
-        </div>
-      </a>
-
-      <button id="btn-sidebar-add" class="btn btn-primary btn-block" type="button">
-        + Add Task
-      </button>
-
-      <div>
-        <div class="sidebar-section-label">Main</div>
-        <nav class="sidebar-nav" aria-label="Main Tabs">
-          <button class="nav-item" data-route="home" type="button">
-            <img src="assets/img/home.png" alt="" /> <span>Home</span>
-          </button>
-          <button class="nav-item" data-route="tasks" type="button">
-            <img src="assets/img/tasks.png" alt="" /> <span>Tasks</span>
-          </button>
-          <button class="nav-item" data-route="planner" type="button">
-            <img src="assets/img/planner.png" alt="" /> <span>Planner</span>
-          </button>
-          <button class="nav-item" data-route="stats" type="button">
-            <img src="assets/img/stats.png" alt="" /> <span>Stats</span>
-          </button>
-          <button class="nav-item" data-route="more" type="button">
-            <img src="assets/img/more.png" alt="" /> <span>More</span>
-          </button>
-        </nav>
-      </div>
-
-      <div>
-        <div class="sidebar-section-label">Tools &amp; AI</div>
-        <nav class="sidebar-nav" aria-label="Productivity Tools">
-          <button class="nav-item" data-route="ai-coach" type="button">
-            <span aria-hidden="true">✨</span> <span>AI Coach</span>
-          </button>
-          <button class="nav-item" data-route="today-only" type="button">
-            <img src="assets/img/tom1.png" alt="" /> <span>Today Only</span>
-          </button>
-          <button class="nav-item" data-route="focus-timer" type="button">
-            <img src="assets/img/ft.png" alt="" /> <span>Focus Timer</span>
-          </button>
-          <button class="nav-item" data-route="manana-meter" type="button">
-            <img src="assets/img/mm.png" alt="" /> <span>Mañana Meter</span>
-          </button>
-        </nav>
-      </div>
-
-      <div class="sidebar-footer">
-        IS107 Final Project &bull; BSIS 2B
-      </div>
-    </aside>
-
-    <!-- Main Content Workspace -->
-    <div class="main-workspace">
-      <header class="mobile-topbar">
-        <div class="mobile-topbar-brand">
-          <img src="assets/img/logo-icon.png" alt="ANAYNAM" />
+    <header class="app-header">
+      <div class="app-header-inner">
+        <button type="button" class="app-brand" data-route="home" aria-label="ANAYNAM Overview">
+          <img src="assets/img/logo-icon.png" alt="" />
           <span>ANAYNAM</span>
-        </div>
-        <button id="btn-mobile-ai" class="btn btn-sm btn-outline-maroon" type="button">
-          ✨ AI Coach
         </button>
-      </header>
-
-      <main id="main-content" class="main-content" tabindex="-1">
-        <div id="view-container" class="view-container"></div>
-      </main>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item" data-route="home" type="button">Overview</button>
+          <button class="nav-item" data-route="tasks" type="button">Tasks</button>
+          <button class="nav-item" data-route="planner" type="button">Planner</button>
+          <button class="nav-item" data-route="stats" type="button">Progress</button>
+          <button class="nav-item" data-route="more" type="button">More</button>
+        </nav>
+        <details class="tools-menu">
+          <summary>Tools <span aria-hidden="true">⌄</span></summary>
+          <nav class="tools-menu-panel" aria-label="Productivity tools">
+            <span class="tools-menu-label">YOUR TOOLKIT</span>
+            <button class="nav-item" data-route="ai-coach" type="button"><span class="menu-icon">✦</span>AI Coach</button>
+            <button class="nav-item" data-route="today-only" type="button"><span class="menu-icon">◷</span>Today Only</button>
+            <button class="nav-item" data-route="focus-timer" type="button"><span class="menu-icon">◴</span>Focus Timer</button>
+            <button class="nav-item" data-route="manana-meter" type="button"><span class="menu-icon">↗</span>Mañana Meter</button>
+            <span class="tools-menu-label tools-menu-label-secondary">HISTORY &amp; PREFERENCES</span>
+            <button class="nav-item" data-route="excuse-log" type="button"><span class="menu-icon">≡</span>Excuse Log</button>
+            <button class="nav-item" data-route="backup" type="button"><span class="menu-icon">↓</span>Backup &amp; Export</button>
+            <button class="nav-item" data-route="settings" type="button"><span class="menu-icon">⚙</span>Settings</button>
+            <button class="nav-item" data-route="about" type="button"><span class="menu-icon">i</span>About ANAYNAM</button>
+          </nav>
+        </details>
+        <div class="app-header-actions">
+          <button id="btn-header-add" class="btn btn-primary btn-sm" type="button"><span aria-hidden="true">+</span> Add task</button>
+        </div>
     </div>
+    </header>
 
-    <!-- Mobile Bottom Navigation (bottom_nav_menu.xml conversion) -->
-    <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button class="bottom-nav-item" data-route="home" type="button">
-        <img src="assets/img/home.png" alt="" />
-        <span>Home</span>
-      </button>
-      <button class="bottom-nav-item" data-route="tasks" type="button">
-        <img src="assets/img/tasks.png" alt="" />
-        <span>Tasks</span>
-      </button>
-      <button class="bottom-nav-item" data-route="planner" type="button">
-        <img src="assets/img/planner.png" alt="" />
-        <span>Planner</span>
-      </button>
-      <button class="bottom-nav-item" data-route="stats" type="button">
-        <img src="assets/img/stats.png" alt="" />
-        <span>Stats</span>
-      </button>
-      <button class="bottom-nav-item" data-route="more" type="button">
-        <img src="assets/img/more.png" alt="" />
-        <span>More</span>
-      </button>
-    </nav>
-
-    <!-- Floating Add Task Button -->
-    <button id="fab-add-task" class="fab-add" type="button" aria-label="Add New Task" title="Add Task">+</button>
+    <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-container" class="view-container"></div>
+    </main>
+    <footer class="app-footer">
+        <span>ANAYNAM <span aria-hidden="true">&middot;</span> TO DO BETTER</span>
+        <span>IS107 Final Project &bull; BSIS 2B</span>
+    </footer>
   </div>
 
   <!-- Modal Root & Toast Notifications -->
