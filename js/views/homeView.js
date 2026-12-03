@@ -25,7 +25,7 @@ export function renderHomeView(container, ctx) {
   const aiInsight = analyzeHabits();
 
   container.innerHTML = `
-    <div class="page-header">
+    <div class="page-header home-page-header">
       <div>
         <h1 class="page-title">${getTimeGreeting()} 👋</h1>
         <p class="page-subtitle">Let's do it now. Daily Goal: ${prefs.dailyGoal} tasks</p>
@@ -59,7 +59,7 @@ export function renderHomeView(container, ctx) {
       <div class="home-metrics-pair">
         <div id="card-streak-link" class="card card-interactive metric-mini-card" role="button" tabindex="0" title="View Streak Calendar">
           <div class="metric-emoji" aria-hidden="true">🔥</div>
-          <div class="metric-value">${streak} DAYS</div>
+          <div class="metric-value">${streak} ${streak === 1 ? 'DAY' : 'DAYS'}</div>
           <div class="metric-label">STREAK</div>
         </div>
         <div id="card-manana-link" class="card card-interactive metric-mini-card" role="button" tabindex="0" title="Open Mañana Meter">
@@ -82,8 +82,8 @@ export function renderHomeView(container, ctx) {
     </div>
 
     <div class="section-heading-row">
-      <h2 class="section-heading">Today's Task (${incompleteTasks.length})</h2>
-      <span class="swipe-tip">Swipe or click ✓ Done / Excuse</span>
+      <h2 class="section-heading">Today's focus <span>(${incompleteTasks.length})</span></h2>
+      <span class="swipe-tip">Choose what deserves your attention next</span>
     </div>
 
     <div id="home-today-list" class="task-list"></div>
@@ -94,8 +94,18 @@ export function renderHomeView(container, ctx) {
 
   const goStats = () => ctx.navigate('stats');
   const goMeter = () => ctx.navigate('manana-meter');
-  container.querySelector('#card-streak-link').addEventListener('click', goStats);
-  container.querySelector('#card-manana-link').addEventListener('click', goMeter);
+  [
+    [container.querySelector('#card-streak-link'), goStats],
+    [container.querySelector('#card-manana-link'), goMeter]
+  ].forEach(([card, navigate]) => {
+    card.addEventListener('click', navigate);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        navigate();
+      }
+    });
+  });
 
   const listEl = container.querySelector('#home-today-list');
   if (incompleteTasks.length === 0) {

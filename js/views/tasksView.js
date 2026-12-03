@@ -44,8 +44,8 @@ export function renderTasksView(container, ctx) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">All Task</h1>
-        <p class="page-subtitle">Filter by category, complete tasks, or unmark/remove entries.</p>
+        <h1 class="page-title">Your tasks</h1>
+        <p class="page-subtitle">Search, filter, and manage everything on your list.</p>
       </div>
     </div>
 

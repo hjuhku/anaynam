@@ -103,7 +103,7 @@ export function renderStatsView(container) {
       </div>
       <div class="card">
         <p class="kpi-title">Current Streak 🔥</p>
-        <p class="kpi-number kpi-number--red">${streak} days</p>
+        <p class="kpi-number kpi-number--red">${streak} ${streak === 1 ? 'day' : 'days'}</p>
       </div>
     </div>
 

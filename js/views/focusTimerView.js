@@ -126,11 +126,11 @@ export function renderFocusTimerView(container, ctx) {
 
       <div class="timer-circle-wrap">
         <svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">
-          <circle cx="120" cy="120" r="${r}" fill="#F3E4D0" stroke="#E3D1B8" stroke-width="10" />
+          <circle cx="120" cy="120" r="${r}" fill="var(--bg-cream)" stroke="var(--border-warm)" stroke-width="10" />
           <circle
             id="timer-progress-arc"
             cx="120" cy="120" r="${r}"
-            fill="none" stroke="#8B1E2F" stroke-width="10"
+            fill="none" stroke="var(--maroon)" stroke-width="10"
             stroke-linecap="round"
             stroke-dasharray="${circ.toFixed(2)}"
             stroke-dashoffset="${dashOffset.toFixed(2)}"
