@@ -27,7 +27,7 @@
 
 * **Dual-Engine Design (`js/aiCoach.js`):**
   * **Smart Behavioral Engine (Offline / Default):** Analyzes tasks, deadlines, priorities, and `excuse_logs` locally to detect procrastination risk, identify the user's top excuse trigger, and generate 3 concrete **5-minute starter micro-steps** for any task.
-  * **Optional Live Google Gemini AI Mode:** When a user enters a personal Gemini API key in **Settings**, ANAYNAM uses the Gemini Interactions API with `gemini-3.5-flash-lite` for live coaching and micro-step breakdowns. Requests are stateless and fall back to the offline engine if unreachable.
+  * **Optional Live Google Gemini AI Mode:** When a user enters a personal Gemini API key in **Settings**, ANAYNAM calls the browser-compatible Gemini `generateContent` API with `gemini-3.5-flash-lite` for live coaching and micro-step breakdowns, with automatic fallback to the offline engine if unreachable.
 
 ---
 

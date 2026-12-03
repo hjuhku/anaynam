@@ -209,20 +209,17 @@ async function callGemini(promptText) {
   const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
-    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-        'Api-Revision': '2026-05-20'
+        'x-goog-api-key': apiKey
       },
       signal: controller.signal,
       body: JSON.stringify({
-        model: 'gemini-3.5-flash-lite',
-        input: promptText,
-        store: false,
-        generation_config: { temperature: 0.6, max_output_tokens: 350 }
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: 0.6, maxOutputTokens: 350 }
       })
     });
 
@@ -231,19 +228,14 @@ async function callGemini(promptText) {
       throw new Error(data?.error?.message || `Gemini HTTP ${response.status}`);
     }
 
-    const outputSteps = Array.isArray(data?.steps)
-      ? data.steps.filter((step) => step.type === 'model_output')
-      : [];
-    const text = outputSteps
-      .flatMap((step) => Array.isArray(step.content) ? step.content : [])
-      .filter((content) => content.type === 'text')
-      .map((content) => content.text || '')
+    const text = data?.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text || '')
       .join('')
       .trim();
     if (!text) {
-      const reason = data?.status;
+      const reason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason;
       throw new Error(reason
-        ? `Gemini returned no answer (interaction status: ${reason}).`
+        ? `Gemini returned no answer (${reason}).`
         : 'Gemini returned no answer. Check the key, API access, and quota.');
     }
     return text;
