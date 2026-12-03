@@ -70,7 +70,7 @@
 | **JavaScript (ES6 Modules)** | Client-side routing, DOM rendering, form validation, timer logic, touch-swipe gestures, and Web Audio/Notification APIs |
 | **HTML5 Canvas & SVG** | Mañana Meter semicircle gauge, 7-day trend chart, Home progress ring, and Focus Timer ring |
 | **Database / Storage (`localStorage` + JSON File API)** | Client-side persistence for `tasks`, `excuse_logs`, and `prefs`, plus `anaynam_backup.json` export/import |
-| **AI / Emerging Tech (`aiCoach.js` + Gemini REST API)** | Client-side Behavioral Pattern Analyzer + optional live Google Gemini `gemini-3.5-flash-lite` integration |
+| **AI / Emerging Tech (`aiCoach.js` + Gemini Interactions API)** | Client-side Behavioral Pattern Analyzer + optional live Google Gemini `gemini-3.5-flash-lite` integration |
 | **Hosting Platform** | [GitHub Pages / Netlify / Vercel] for public online HTTPS access |
 
 ---
@@ -81,7 +81,7 @@
 * **Brief Description:** An intelligent coaching engine integrated into ANAYNAM (`js/aiCoach.js` and `js/views/aiCoachView.js`) that analyzes a user's tasks, deadlines, streaks, and `ExcuseLog` history to diagnose procrastination triggers and break intimidating tasks into 3 small 5-minute starter steps.
 * **How It Was Integrated:**
   - Appears as a quick-insight banner on **Home**, a behavioral diagnosis card on **Mañana Meter**, a `"✨ Steps"` action on task cards and the **"From Future You"** modal, and a dedicated **AI Coach** workspace (`#ai-coach`).
-  - Uses a **Dual-Engine Architecture**: an always-available offline **Smart Behavioral Engine** plus optional **Live Google Gemini AI** (`gemini-3.5-flash-lite` REST API) configured via Settings with automatic fallback.
+  - Uses a **Dual-Engine Architecture**: an always-available offline **Smart Behavioral Engine** plus optional **Live Google Gemini AI** (`gemini-3.5-flash-lite` Interactions API) configured via Settings with automatic fallback. Requests are stateless and are not stored by the API.
 * **Purpose, Benefits & Limitations:**
   - **Purpose & Benefits:** Solves task paralysis ("Overwhelmed", "Not ready yet") by turning passive excuse tracking into personalized micro-steps and 1-click Focus Timer sprints.
   - **Limitations:** Offline mode relies on deterministic heuristic rules; live Gemini mode requires internet access and a user-supplied API key (stored locally in the browser rather than a shared backend server).
