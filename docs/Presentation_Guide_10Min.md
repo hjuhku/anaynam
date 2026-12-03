@@ -20,8 +20,8 @@
 3. Introduce **ANAYNAM** (*"TO DO BETTER — Stop saying mañana. Start today."*), explain the Midterm Android app's original purpose, and show the deployed website URL on screen starting from the **Splash Screen**.
 
 ### Part 2: System Demonstration (1:45 – 6:30) — *Members 2 & 3*
-Demonstrate the live deployed app smoothly (pre-populate or reset demo data beforehand):
-1. **Home Dashboard (0:45):** Click **Get Started →**. Show the *"From Future You"* overdue nudge modal, Today's Progress ring, Streak card, Mañana card, and Today's Tasks.
+The app starts with no sample tasks. Add a few test tasks during the demo if needed; **Settings → Clear All Tasks** asks for confirmation and preserves excuse history and preferences.
+1. **Home Dashboard (0:45):** Click **Open your workspace**. Show the clean Today's Tasks state, Today's Progress ring, Streak card, and Mañana card. The overdue nudge appears after you add an overdue task.
 2. **Task CRUD & Validation (1:15):**
    - Click **+ Add Task**, briefly show empty-name validation error, then add a real task (e.g., *"Submit IS107 Final Video"*).
    - Mark one task **✓ Done** and show the progress ring & streak update live.
