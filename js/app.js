@@ -47,10 +47,6 @@ const ROUTES = {
   about: renderAboutView
 };
 
-const MORE_SUBROUTES = new Set([
-  'manana-meter', 'today-only', 'focus-timer', 'excuse-log', 'ai-coach', 'backup', 'settings', 'about'
-]);
-
 let currentRoute = 'home';
 let futureYouShownThisSession = false;
 
@@ -61,12 +57,19 @@ function getRouteFromHash() {
 
 function updateActiveNav(route) {
   document.querySelectorAll('.nav-item').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.route === route);
+    const active = btn.dataset.route === route;
+    btn.classList.toggle('active', active);
+    if (active) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
   });
 
-  const bottomRoute = MORE_SUBROUTES.has(route) ? 'more' : route;
-  document.querySelectorAll('.bottom-nav-item').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.route === bottomRoute);
+  document.querySelectorAll('.tools-menu').forEach((menu) => {
+    const hasActiveTool = Array.from(menu.querySelectorAll('.nav-item'))
+      .some((btn) => btn.dataset.route === route);
+    menu.classList.toggle('has-active-route', hasActiveTool);
   });
 }
 
@@ -183,12 +186,32 @@ function boot() {
   }
 
   document.querySelectorAll('[data-route]').forEach((btn) => {
-    btn.addEventListener('click', () => appContext.navigate(btn.dataset.route));
+    btn.addEventListener('click', () => {
+      appContext.navigate(btn.dataset.route);
+      btn.closest('.tools-menu')?.removeAttribute('open');
+    });
   });
 
-  document.getElementById('btn-sidebar-add').addEventListener('click', () => appContext.openAddTask());
-  document.getElementById('fab-add-task').addEventListener('click', () => appContext.openAddTask());
-  document.getElementById('btn-mobile-ai').addEventListener('click', () => appContext.navigate('ai-coach'));
+  document.getElementById('btn-header-add').addEventListener('click', () => appContext.openAddTask());
+
+  document.querySelectorAll('[data-scroll-target]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      document.getElementById(link.dataset.scrollTarget)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.tools-menu[open]').forEach((menu) => {
+      if (!menu.contains(event.target)) menu.removeAttribute('open');
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('.tools-menu[open]').forEach((menu) => menu.removeAttribute('open'));
+    }
+  });
 
   window.addEventListener('hashchange', () => {
     if (!document.getElementById('app-shell').classList.contains('hidden')) {

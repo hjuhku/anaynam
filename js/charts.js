@@ -15,10 +15,10 @@ export function buildProgressRingSvg(percent, size = 86, stroke = 8) {
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
       <circle
         cx="${size / 2}" cy="${size / 2}" r="${r}"
-        fill="none" stroke="#E3D1B8" stroke-width="${stroke}" />
+        fill="none" stroke="var(--border-warm)" stroke-width="${stroke}" />
       <circle
         cx="${size / 2}" cy="${size / 2}" r="${r}"
-        fill="none" stroke="#4CAF50" stroke-width="${stroke}"
+        fill="none" stroke="var(--green)" stroke-width="${stroke}"
         stroke-linecap="round"
         stroke-dasharray="${circumference.toFixed(2)}"
         stroke-dashoffset="${offset.toFixed(2)}"
@@ -45,7 +45,7 @@ export function drawMananaGauge(canvas, value = 50) {
   const radius = Math.min(width * 0.38, height - 34);
   const cy = height - 20;
 
-  const colors = ['#E05A4E', '#F0924A', '#F0D24A', '#A9D24A', '#4CAF50'];
+  const colors = ['#C65B55', '#D77F4B', '#C58A32', '#88A56F', '#3A9977'];
   const sweepEach = Math.PI / colors.length;
 
   ctx.lineWidth = 24;
@@ -67,7 +67,7 @@ export function drawMananaGauge(canvas, value = 50) {
   const endY = cy + needleLen * Math.sin(angle);
 
   ctx.beginPath();
-  ctx.strokeStyle = '#2B2B2B';
+  ctx.strokeStyle = '#29332C';
   ctx.lineWidth = 4;
   ctx.lineCap = 'round';
   ctx.moveTo(cx, cy);
@@ -75,7 +75,7 @@ export function drawMananaGauge(canvas, value = 50) {
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.fillStyle = '#2B2B2B';
+  ctx.fillStyle = '#29332C';
   ctx.arc(cx, cy, 10, 0, Math.PI * 2);
   ctx.fill();
 }
@@ -107,13 +107,13 @@ export function drawHistoryLineChart(canvas, dayScores = []) {
   [0, 50, 100].forEach((gv) => {
     const y = topPad + plotH - (gv / 100) * plotH;
     ctx.beginPath();
-    ctx.strokeStyle = '#DDD0BC';
+    ctx.strokeStyle = '#E1E6E2';
     ctx.lineWidth = 1.2;
     ctx.moveTo(leftPad, y);
     ctx.lineTo(leftPad + plotW, y);
     ctx.stroke();
 
-    ctx.fillStyle = '#6F6960';
+    ctx.fillStyle = '#66716B';
     ctx.textAlign = 'right';
     ctx.fillText(String(gv), leftPad - 8, y);
   });
@@ -128,7 +128,7 @@ export function drawHistoryLineChart(canvas, dayScores = []) {
     score: item.score
   }));
 
-  ctx.strokeStyle = '#4CAF50';
+  ctx.strokeStyle = '#3A9977';
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   let drawingLine = false;
@@ -151,7 +151,7 @@ export function drawHistoryLineChart(canvas, dayScores = []) {
   points.forEach((pt) => {
     if (pt.y !== null) {
       ctx.beginPath();
-      ctx.fillStyle = '#4CAF50';
+      ctx.fillStyle = '#3A9977';
       ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
       ctx.fill();
 
@@ -162,7 +162,7 @@ export function drawHistoryLineChart(canvas, dayScores = []) {
       ctx.stroke();
     }
 
-    ctx.fillStyle = pt.y === null ? '#8A8178' : '#3A3A3A';
+    ctx.fillStyle = pt.y === null ? '#87918B' : '#202722';
     ctx.textAlign = 'center';
     ctx.fillText(pt.y === null ? 'no data' : pt.label, pt.x, height - 12);
   });
