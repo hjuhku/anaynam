@@ -1,0 +1,628 @@
+/* ==========================================================================
+   View-Specific Layouts
+   ========================================================================== */
+
+/* 1. Splash Screen */
+.splash-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: radial-gradient(circle at top right, #FBF1E4 0%, var(--bg-cream) 65%);
+}
+
+.splash-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  background: var(--card-cream);
+  border-radius: 28px;
+  padding: 44px 32px;
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--border-warm);
+}
+
+.splash-logo {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--maroon);
+  letter-spacing: 0.04em;
+}
+
+.splash-tagline {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.08em;
+}
+
+.splash-hero {
+  margin: 18px 0 32px;
+  color: var(--text-gray);
+  font-size: 1rem;
+}
+
+/* 2. Home Dashboard */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.progress-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+}
+
+.progress-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+.home-metrics-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.metric-mini-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.metric-emoji {
+  font-size: 1.65rem;
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-gray);
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.swipe-tip {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+}
+
+/* AI Coach Quick Banner on Home */
+.ai-banner-card {
+  background: linear-gradient(135deg, #FBF1E4 0%, #F7E5CF 100%);
+  border: 1.5px solid rgba(139, 30, 47, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--maroon);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+/* 3. Daily Planner Timeline */
+.planner-date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.planner-date-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  min-width: 170px;
+  text-align: center;
+}
+
+.planner-timeline {
+  position: relative;
+  padding-left: 16px;
+  border-top: 2px solid var(--border-warm);
+  padding-top: 20px;
+}
+
+.planner-timeline::before {
+  content: "";
+  position: absolute;
+  left: 98px;
+  top: 20px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--border-warm);
+}
+
+.planner-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.planner-time {
+  width: 72px;
+  text-align: right;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  flex-shrink: 0;
+}
+
+.planner-node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--maroon);
+  border: 3px solid var(--bg-cream);
+  box-shadow: 0 0 0 2px var(--maroon);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.planner-slot-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 4. Stats & Streak Calendar */
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-gray);
+  margin: 0 0 8px;
+}
+
+.kpi-number {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.kpi-number--green {
+  color: var(--green-dark);
+}
+
+.kpi-number--red {
+  color: var(--red);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cal-header {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-gray);
+  padding-bottom: 6px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  max-height: 52px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.cal-cell--done {
+  background: var(--green);
+  color: var(--white);
+}
+
+.cal-cell--partial {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.cal-cell--today {
+  box-shadow: inset 0 0 0 2px var(--maroon);
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: var(--text-gray);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* 5. More Hub */
+.more-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.more-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(139, 30, 47, 0.06);
+  background: var(--card-cream);
+  border-radius: var(--radius-card);
+  text-align: left;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.more-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--maroon);
+}
+
+.more-row img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.more-row-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.more-row-desc {
+  font-size: 0.82rem;
+  color: var(--text-gray);
+  margin-top: 2px;
+}
+
+/* 6. Mañana Meter */
+.meter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.gauge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gauge-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: 190px;
+}
+
+.meter-level-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 220px;
+}
+
+/* 7. Today Only Mode */
+.today-only-hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.today-only-banner {
+  max-height: 185px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+/* 8. Focus Timer */
+.timer-shell {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.timer-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.timer-circle-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-circle-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-digits {
+  font-size: 3.1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-gray);
+}
+
+.timer-controls-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.timer-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.timer-preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border-warm);
+  background: var(--card-cream);
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all var(--transition-fast);
+}
+
+.timer-preset-card.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--white);
+}
+
+/* 9. Excuse Log & History */
+.excuse-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.radio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--input-bg);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.radio-option input[type="radio"] {
+  accent-color: var(--maroon);
+  width: 18px;
+  height: 18px;
+}
+
+.radio-option:has(input:checked) {
+  border-color: var(--maroon);
+  background: var(--white);
+}
+
+.excuse-log-entry {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--input-bg);
+  margin-bottom: 10px;
+}
+
+/* 10. AI Coach Workspace */
+.ai-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.microstep-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.microstep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--input-bg);
+}
+
+.microstep-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 11. Settings, Backup & About */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.settings-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-row-left img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.future-you-emoji {
+  font-size: 3.6rem;
+  text-align: center;
+  margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+  .home-grid,
+  .stats-kpi-grid,
+  .meter-layout,
+  .excuse-layout,
+  .ai-grid,
+  .more-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .ai-banner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planner-timeline::before {
+    left: 84px;
+  }
+
+  .planner-time {
+    width: 60px;
+    font-size: 0.8rem;
+  }
+}

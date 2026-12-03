@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANAYNAM — Stop Saying Mañana. Start Today.</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/views.css" />
+</head>
+
+<body>
+  <!-- Splash Screen (SplashActivity conversion) -->
+  <section id="splash-screen" class="splash-screen" aria-label="Welcome to ANAYNAM">
+    <div class="splash-card">
+      <img src="assets/img/logo.png" alt="ANAYNAM Logo" class="splash-logo" />
+      <h1 class="splash-title">ANAYNAM</h1>
+      <p class="splash-tagline">TO DO BETTER</p>
+      <p class="splash-hero">Stop saying mañana.<br />Start today.</p>
+      <button id="btn-get-started" class="btn btn-primary btn-block" type="button">
+        Get Started &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Web Application Shell (MainActivity conversion) -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Desktop & Tablet Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <a href="#home" class="sidebar-brand">
+        <img src="assets/img/logo-icon.png" alt="ANAYNAM icon" />
+        <div>
+          <div class="sidebar-brand-title">ANAYNAM</div>
+          <div class="sidebar-brand-tagline">TO DO BETTER</div>
+        </div>
+      </a>
+
+      <button id="btn-sidebar-add" class="btn btn-primary btn-block" type="button">
+        + Add Task
+      </button>
+
+      <div>
+        <div class="sidebar-section-label">Main</div>
+        <nav class="sidebar-nav" aria-label="Main Tabs">
+          <button class="nav-item" data-route="home" type="button">
+            <img src="assets/img/home.png" alt="" /> <span>Home</span>
+          </button>
+          <button class="nav-item" data-route="tasks" type="button">
+            <img src="assets/img/tasks.png" alt="" /> <span>Tasks</span>
+          </button>
+          <button class="nav-item" data-route="planner" type="button">
+            <img src="assets/img/planner.png" alt="" /> <span>Planner</span>
+          </button>
+          <button class="nav-item" data-route="stats" type="button">
+            <img src="assets/img/stats.png" alt="" /> <span>Stats</span>
+          </button>
+          <button class="nav-item" data-route="more" type="button">
+            <img src="assets/img/more.png" alt="" /> <span>More</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="sidebar-section-label">Tools &amp; AI</div>
+        <nav class="sidebar-nav" aria-label="Productivity Tools">
+          <button class="nav-item" data-route="ai-coach" type="button">
+            <span aria-hidden="true">✨</span> <span>AI Coach</span>
+          </button>
+          <button class="nav-item" data-route="today-only" type="button">
+            <img src="assets/img/tom1.png" alt="" /> <span>Today Only</span>
+          </button>
+          <button class="nav-item" data-route="focus-timer" type="button">
+            <img src="assets/img/ft.png" alt="" /> <span>Focus Timer</span>
+          </button>
+          <button class="nav-item" data-route="manana-meter" type="button">
+            <img src="assets/img/mm.png" alt="" /> <span>Mañana Meter</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        IS107 Final Project &bull; BSIS 2B
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="main-workspace">
+      <header class="mobile-topbar">
+        <div class="mobile-topbar-brand">
+          <img src="assets/img/logo-icon.png" alt="ANAYNAM" />
+          <span>ANAYNAM</span>
+        </div>
+        <button id="btn-mobile-ai" class="btn btn-sm btn-outline-maroon" type="button">
+          ✨ AI Coach
+        </button>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-container" class="view-container"></div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation (bottom_nav_menu.xml conversion) -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item" data-route="home" type="button">
+        <img src="assets/img/home.png" alt="" />
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" data-route="tasks" type="button">
+        <img src="assets/img/tasks.png" alt="" />
+        <span>Tasks</span>
+      </button>
+      <button class="bottom-nav-item" data-route="planner" type="button">
+        <img src="assets/img/planner.png" alt="" />
+        <span>Planner</span>
+      </button>
+      <button class="bottom-nav-item" data-route="stats" type="button">
+        <img src="assets/img/stats.png" alt="" />
+        <span>Stats</span>
+      </button>
+      <button class="bottom-nav-item" data-route="more" type="button">
+        <img src="assets/img/more.png" alt="" />
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- Floating Add Task Button -->
+    <button id="fab-add-task" class="fab-add" type="button" aria-label="Add New Task" title="Add Task">+</button>
+  </div>
+
+  <!-- Modal Root & Toast Notifications -->
+  <div id="modal-root" aria-live="polite"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
