@@ -2,9 +2,9 @@
  * ANAYNAM Main Application Controller & Hash Router
  */
 
-import { initStorageIfNeeded, updateTask, deleteTask, deleteExcusesByTaskId, updatePrefs } from './storage.js';
-import { today } from './dateUtil.js';
+import { initStorageIfNeeded, updateTask, deleteTask, deleteExcusesByTaskId } from './storage.js';
 import { syncStreakWithToday } from './streakService.js';
+import { startTaskNotifications } from './taskNotifications.js';
 import { showToast } from './components/toast.js';
 import {
   openAddTaskModal,
@@ -113,7 +113,6 @@ const appContext = {
       completed: true,
       completedAt: Date.now()
     });
-    updatePrefs({ lastCompletionDate: today() });
     syncStreakWithToday();
     showToast(`Task completed: ${task.name}`, 'success');
     renderRoute(currentRoute);
@@ -173,6 +172,7 @@ function enterWorkspace() {
 
 function boot() {
   initStorageIfNeeded();
+  startTaskNotifications();
 
   const splashBtn = document.getElementById('btn-get-started');
   splashBtn.addEventListener('click', enterWorkspace);

@@ -14,12 +14,9 @@ const KEYS = {
 
 const DEFAULT_PREFS = {
   focusReminders: true,
-  notifications: true,
+  notifications: false,
   dailyGoal: 4,
   lastBackup: 'No backup yet',
-  streak: 7,
-  baseStreak: 6,
-  lastCompletionDate: '',
   geminiApiKey: ''
 };
 
@@ -143,7 +140,7 @@ export function initStorageIfNeeded() {
   if (!localStorage.getItem(KEYS.INITIALIZED)) {
     writeJson(KEYS.TASKS, buildSeedTasks());
     writeJson(KEYS.EXCUSES, []);
-    writeJson(KEYS.PREFS, { ...DEFAULT_PREFS, lastCompletionDate: today() });
+    writeJson(KEYS.PREFS, { ...DEFAULT_PREFS });
     localStorage.setItem(KEYS.INITIALIZED, '1');
   }
 }
@@ -151,7 +148,7 @@ export function initStorageIfNeeded() {
 export function resetToDemoData() {
   writeJson(KEYS.TASKS, buildSeedTasks());
   writeJson(KEYS.EXCUSES, []);
-  writeJson(KEYS.PREFS, { ...DEFAULT_PREFS, lastCompletionDate: today() });
+  writeJson(KEYS.PREFS, { ...DEFAULT_PREFS });
   localStorage.setItem(KEYS.INITIALIZED, '1');
 }
 
@@ -237,6 +234,11 @@ export function deleteExcusesByTaskId(taskId) {
   writeJson(KEYS.EXCUSES, logs);
 }
 
+export function deleteExcuseLog(logId) {
+  const logs = getAllExcuses().filter((entry) => entry.id !== logId);
+  writeJson(KEYS.EXCUSES, logs);
+}
+
 /* ---------------- Preferences ---------------- */
 
 export function getPrefs() {
@@ -258,7 +260,7 @@ export function buildBackupPayload() {
   const prefs = getPrefs();
   return {
     app: 'ANAYNAM',
-    version: '1.0.0',
+    version: 2,
     exportedAt: new Date().toISOString(),
     tasks,
     excuseLogs,
@@ -270,11 +272,34 @@ export function buildBackupPayload() {
   };
 }
 
+function isValidDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const parsed = new Date(year, month - 1, day);
+  return parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day;
+}
+
+function isValidTime(value, optional = false) {
+  return (optional && value === '') || (
+    /^\d{2}:\d{2}$/.test(value || '') &&
+    Number(value.slice(0, 2)) <= 23 &&
+    Number(value.slice(3, 5)) <= 59
+  );
+}
+
+function taskDuplicateKey(task) {
+  return [task.name.trim().toLowerCase(), task.date, task.time, task.category, task.notes || ''].join('|');
+}
+
+function excuseDuplicateKey(log) {
+  return [log.taskId, log.taskName, log.reason, log.note, log.timestamp].join('|');
+}
+
 /**
- * Validates and imports tasks (and optional excuse logs) from a parsed JSON backup.
- * Supports both Android BackupExportActivity format ({ tasks: [...] }) and full web backups.
+ * Validates a complete versioned backup before writing any imported data.
+ * The default merge mode skips tasks and excuse entries already present.
  */
-export function importBackupPayload(rawText) {
+export function importBackupPayload(rawText, mode = 'skip-duplicates') {
   let parsed;
   try {
     parsed = JSON.parse(rawText);
@@ -282,45 +307,113 @@ export function importBackupPayload(rawText) {
     throw new Error('Selected file is not valid JSON.');
   }
 
-  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.tasks)) {
-    throw new Error('Backup file must contain a "tasks" array.');
+  if (!parsed || typeof parsed !== 'object' || parsed.app !== 'ANAYNAM' || parsed.version !== 2 ||
+    typeof parsed.exportedAt !== 'string' || !Number.isFinite(Date.parse(parsed.exportedAt)) ||
+    !Array.isArray(parsed.tasks) || !Array.isArray(parsed.excuseLogs)) {
+    throw new Error('Unsupported or invalid ANAYNAM backup. Choose a version 2 export.');
   }
 
+  if (!['skip-duplicates', 'replace-all'].includes(mode)) {
+    throw new Error('Choose whether to skip duplicates or replace all data.');
+  }
+
+  const taskIds = new Set();
+  for (const task of parsed.tasks) {
+    if (!task || typeof task !== 'object' || !Number.isInteger(Number(task.id)) || Number(task.id) < 1 ||
+      taskIds.has(Number(task.id)) || typeof task.name !== 'string' || !task.name.trim() ||
+      !isValidDate(task.date) || !isValidTime(task.time) ||
+      !isValidTime(task.deadline, true) ||
+      !['School', 'Work', 'Personal'].includes(task.category) ||
+      !['High', 'Medium', 'Low'].includes(task.priority) ||
+      typeof task.completed !== 'boolean' ||
+      (task.completed && (!Number.isFinite(Number(task.completedAt)) || Number(task.completedAt) <= 0)) ||
+      (task.notes !== undefined && typeof task.notes !== 'string')) {
+      throw new Error('Backup contains an invalid task. No data was imported.');
+    }
+    taskIds.add(Number(task.id));
+  }
+
+  for (const log of parsed.excuseLogs) {
+    if (!log || typeof log !== 'object' || !Number.isInteger(Number(log.id)) || Number(log.id) < 1 ||
+      typeof log.reason !== 'string' || !log.reason.trim() ||
+      typeof log.taskName !== 'string' || typeof log.note !== 'string' ||
+      !Number.isFinite(Number(log.timestamp)) || Number(log.timestamp) <= 0 ||
+      !Number.isInteger(Number(log.taskId))) {
+      throw new Error('Backup contains an invalid excuse log. No data was imported.');
+    }
+  }
+
+  if (!parsed.prefs || typeof parsed.prefs !== 'object' ||
+    !Number.isInteger(parsed.prefs.dailyGoal) || parsed.prefs.dailyGoal < 1 || parsed.prefs.dailyGoal > 15 ||
+    typeof parsed.prefs.focusReminders !== 'boolean' || typeof parsed.prefs.notifications !== 'boolean') {
+    throw new Error('Backup contains invalid preferences. No data was imported.');
+  }
+
+  const replacing = mode === 'replace-all';
+  const currentTasks = replacing ? [] : getAllTasks();
+  const currentLogs = replacing ? [] : getAllExcuses();
+  const nextTasks = [...currentTasks];
+  const nextLogs = [...currentLogs];
+  const idMap = new Map();
+  let taskId = nextId(nextTasks);
+  let logId = nextId(nextLogs);
   let importedCount = 0;
-  for (const item of parsed.tasks) {
-    if (!item || typeof item !== 'object' || !String(item.name || '').trim()) {
-      continue;
+
+  parsed.tasks.forEach((source) => {
+    const duplicate = nextTasks.find((task) => taskDuplicateKey(task) === taskDuplicateKey(source));
+    if (duplicate) {
+      idMap.set(Number(source.id), duplicate.id);
+      return;
     }
-    addTask({
-      name: item.name,
-      category: item.category,
-      priority: item.priority,
-      date: /^\d{4}-\d{2}-\d{2}$/.test(item.date || '') ? item.date : today(),
-      time: /^\d{2}:\d{2}$/.test(item.time || '') ? item.time : '09:00',
-      deadline: /^\d{2}:\d{2}$/.test(item.deadline || '') ? item.deadline : '',
-      notes: item.notes || '',
-      completed: Boolean(item.completed),
-      completedAt: item.completed ? (Number(item.completedAt) || Date.now()) : 0
-    });
+    const imported = {
+      ...source,
+      id: replacing ? Number(source.id) : taskId++,
+      completedAt: source.completed ? Number(source.completedAt) : 0
+    };
+    nextTasks.push(imported);
+    idMap.set(Number(source.id), imported.id);
     importedCount++;
-  }
+  });
 
-  if (Array.isArray(parsed.excuseLogs)) {
-    for (const log of parsed.excuseLogs) {
-      if (log && typeof log === 'object' && log.reason) {
-        addExcuseLog({
-          taskId: -1,
-          taskName: log.taskName || '',
-          reason: log.reason,
-          note: log.note || ''
-        });
-      }
+  parsed.excuseLogs.forEach((source) => {
+    const mappedTaskId = idMap.get(Number(source.taskId));
+    const imported = {
+      ...source,
+      id: replacing ? Number(source.id) : logId++,
+      taskId: mappedTaskId ?? -1
+    };
+    if (!nextLogs.some((log) => excuseDuplicateKey(log) === excuseDuplicateKey(imported))) {
+      nextLogs.push(imported);
     }
-  }
+  });
 
-  if (importedCount === 0) {
-    throw new Error('No valid tasks were found in the selected backup file.');
+  const previous = {
+    tasks: localStorage.getItem(KEYS.TASKS),
+    excuses: localStorage.getItem(KEYS.EXCUSES),
+    prefs: localStorage.getItem(KEYS.PREFS)
+  };
+  try {
+    writeJson(KEYS.TASKS, nextTasks);
+    writeJson(KEYS.EXCUSES, nextLogs);
+    updatePrefs({
+      dailyGoal: parsed.prefs.dailyGoal,
+      focusReminders: parsed.prefs.focusReminders,
+      notifications: parsed.prefs.notifications
+    });
+  } catch (error) {
+    try {
+      [
+        [KEYS.TASKS, previous.tasks],
+        [KEYS.EXCUSES, previous.excuses],
+        [KEYS.PREFS, previous.prefs]
+      ].forEach(([key, value]) => {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      });
+    } catch (rollbackError) {
+      throw new Error(`Import failed and previous data could not be fully restored: ${rollbackError.message}`);
+    }
+    throw error;
   }
-
   return importedCount;
 }

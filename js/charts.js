@@ -123,37 +123,47 @@ export function drawHistoryLineChart(canvas, dayScores = []) {
 
   const points = dayScores.map((item, idx) => ({
     x: leftPad + idx * stepX,
-    y: topPad + plotH - (item.score / 100) * plotH,
+    y: item.score === null ? null : topPad + plotH - (item.score / 100) * plotH,
     label: item.shortDay,
     score: item.score
   }));
 
-  // Connecting line
-  ctx.beginPath();
   ctx.strokeStyle = '#4CAF50';
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
-  points.forEach((pt, idx) => {
-    if (idx === 0) ctx.moveTo(pt.x, pt.y);
-    else ctx.lineTo(pt.x, pt.y);
+  let drawingLine = false;
+  points.forEach((pt) => {
+    if (pt.y === null) {
+      drawingLine = false;
+      return;
+    }
+    if (!drawingLine) {
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      drawingLine = true;
+    } else {
+      ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
   });
-  ctx.stroke();
 
   // Dots + day labels
   points.forEach((pt) => {
-    ctx.beginPath();
-    ctx.fillStyle = '#4CAF50';
-    ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
-    ctx.fill();
+    if (pt.y !== null) {
+      ctx.beginPath();
+      ctx.fillStyle = '#4CAF50';
+      ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+      ctx.fill();
 
-    ctx.beginPath();
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2;
-    ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
-    ctx.stroke();
+      ctx.beginPath();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
 
-    ctx.fillStyle = '#3A3A3A';
+    ctx.fillStyle = pt.y === null ? '#8A8178' : '#3A3A3A';
     ctx.textAlign = 'center';
-    ctx.fillText(pt.label, pt.x, height - 12);
+    ctx.fillText(pt.y === null ? 'no data' : pt.label, pt.x, height - 12);
   });
 }
