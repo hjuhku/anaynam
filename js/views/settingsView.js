@@ -2,7 +2,7 @@
  * Settings View (SettingsActivity.java conversion)
  */
 
-import { getPrefs, resetToDemoData, updatePrefs } from '../storage.js';
+import { clearAllTasks, getPrefs, updatePrefs } from '../storage.js';
 import { escapeHtml } from '../dateUtil.js';
 import { openConfirmModal, openInfoModal } from '../components/modals.js';
 import { showToast } from '../components/toast.js';
@@ -96,8 +96,8 @@ export function renderSettingsView(container, ctx) {
     </button>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
-      <button id="btn-reset-demo" type="button" class="btn btn-secondary" style="flex:1;">
-        Reset Demo Data
+      <button id="btn-clear-tasks" type="button" class="btn btn-outline-red" style="flex:1;">
+        Clear All Tasks
       </button>
       <button id="btn-log-out" type="button" class="btn btn-outline-red" style="flex:1;">
         Log Out
@@ -164,15 +164,15 @@ export function renderSettingsView(container, ctx) {
     showToast('Switched to Offline Smart Behavioral Engine', 'info');
   });
 
-  container.querySelector('#btn-reset-demo').addEventListener('click', () => {
+  container.querySelector('#btn-clear-tasks').addEventListener('click', () => {
     openConfirmModal({
-      title: 'Reset Demo Data',
-      message: 'Restore the default starter tasks and clear logged excuses?',
-      confirmLabel: 'Reset',
+      title: 'Clear All Tasks',
+      message: 'Delete all saved tasks? Your excuse history and preferences will be kept.',
+      confirmLabel: 'Clear Tasks',
       danger: true,
       onConfirm: () => {
-        resetToDemoData();
-        showToast('Starter demo data restored', 'success');
+        clearAllTasks();
+        showToast('All tasks cleared', 'success');
         ctx.refreshCurrent();
       }
     });
