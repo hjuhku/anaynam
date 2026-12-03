@@ -19,7 +19,7 @@
 9. **Today Only Mode** — Distraction-free view displaying only today's incomplete tasks.
 10. **Focus Timer & Notifications** — Pomodoro (`25:00`), Short Break (`05:00`), Long Break (`15:00`), Custom (`1–180` mins), linked task dropdown, progress ring, configurable completion sound and browser notifications, plus task start/deadline browser reminders while the app is open.
 11. **Backup & Export** — Download version 2 JSON backups with tasks, completion times, excuse logs, and preferences. Imports validate before writing, skip duplicates by default, and offer an explicit Replace all option.
-12. **Settings & About** — Focus Reminders toggle, Daily Goal (`1–15`), Notification permission toggle, optional Gemini API key input, Reset Demo Data, local-only Log Out notice, and About dialogs.
+12. **Settings & About** — Focus Reminders toggle, Daily Goal (`1–15`), Notification permission toggle, optional Gemini API key input, Clear All Tasks with confirmation (preserves excuse history and preferences), local-only Log Out notice, and About dialogs. New installs start with an empty task list.
 
 ---
 
