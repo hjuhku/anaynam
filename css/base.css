@@ -1096,8 +1096,19 @@ button {
   color: var(--maroon);
 }
 
-.tools-menu > summary span {
-  font-size: 0.9rem;
+.tools-menu > summary .tools-chevron {
+  display: block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.tools-menu[open] > summary .tools-chevron {
+  transform: translateY(1px) rotate(225deg);
 }
 
 .tools-menu-panel {
