@@ -3,7 +3,7 @@
  * offline/no-login architecture and Room/SharedPreferences schemas.
  */
 
-import { today, shiftDbDate } from './dateUtil.js';
+import { today } from './dateUtil.js';
 
 const KEYS = {
   TASKS: 'anaynam_v1_tasks',
@@ -39,117 +39,18 @@ function nextId(items) {
   return Math.max(...items.map((item) => Number(item.id) || 0)) + 1;
 }
 
-/**
- * Seeds starter tasks matching AppDatabase.java so first-time users and
- * evaluators immediately experience a populated dashboard.
- */
-function buildSeedTasks() {
-  const todayStr = today();
-  const yesterdayStr = shiftDbDate(todayStr, -1);
-  const now = Date.now();
-
-  return [
-    {
-      id: 1,
-      name: 'Morning Routine',
-      category: 'Personal',
-      priority: 'Low',
-      date: todayStr,
-      time: '07:00',
-      deadline: '08:00',
-      notes: 'Hydrate, stretch, and review daily goals.',
-      completed: true,
-      completedAt: now - 3600 * 1000
-    },
-    {
-      id: 2,
-      name: 'Math Assignment',
-      category: 'School',
-      priority: 'High',
-      date: todayStr,
-      time: '08:00',
-      deadline: '11:30',
-      notes: 'Finish problem set #4 before lunch.',
-      completed: true,
-      completedAt: now - 1800 * 1000
-    },
-    {
-      id: 3,
-      name: 'Review for Exam',
-      category: 'School',
-      priority: 'High',
-      date: todayStr,
-      time: '09:00',
-      deadline: '12:00',
-      notes: 'Summarize IS107 chapters and review rubric.',
-      completed: false,
-      completedAt: 0
-    },
-    {
-      id: 4,
-      name: 'Lunch Break',
-      category: 'Personal',
-      priority: 'Low',
-      date: todayStr,
-      time: '12:00',
-      deadline: '13:00',
-      notes: 'Step away from screens for 30 minutes.',
-      completed: false,
-      completedAt: 0
-    },
-    {
-      id: 5,
-      name: 'Group Project',
-      category: 'School',
-      priority: 'Medium',
-      date: todayStr,
-      time: '13:30',
-      deadline: '17:00',
-      notes: 'Coordinate website conversion milestones with BSIS 2B team.',
-      completed: false,
-      completedAt: 0
-    },
-    {
-      id: 6,
-      name: 'Exercise',
-      category: 'Personal',
-      priority: 'Medium',
-      date: todayStr,
-      time: '19:00',
-      deadline: '20:00',
-      notes: '30-minute walk or home workout.',
-      completed: false,
-      completedAt: 0
-    },
-    {
-      id: 7,
-      name: 'Prepare Presentation Slides',
-      category: 'Work',
-      priority: 'High',
-      date: yesterdayStr,
-      time: '16:00',
-      deadline: '18:00',
-      notes: 'Draft outline for project showcase.',
-      completed: true,
-      completedAt: now - 24 * 3600 * 1000
-    }
-  ];
-}
-
 export function initStorageIfNeeded() {
   if (!localStorage.getItem(KEYS.INITIALIZED)) {
-    writeJson(KEYS.TASKS, buildSeedTasks());
+    writeJson(KEYS.TASKS, []);
     writeJson(KEYS.EXCUSES, []);
     writeJson(KEYS.PREFS, { ...DEFAULT_PREFS });
     localStorage.setItem(KEYS.INITIALIZED, '1');
   }
 }
 
-export function resetToDemoData() {
-  writeJson(KEYS.TASKS, buildSeedTasks());
-  writeJson(KEYS.EXCUSES, []);
-  writeJson(KEYS.PREFS, { ...DEFAULT_PREFS });
-  localStorage.setItem(KEYS.INITIALIZED, '1');
+export function clearAllTasks() {
+  initStorageIfNeeded();
+  writeJson(KEYS.TASKS, []);
 }
 
 /* ---------------- Tasks CRUD ---------------- */
