@@ -206,7 +206,7 @@ async function callGemini(promptText) {
   if (!apiKey) return null;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -220,12 +220,22 @@ async function callGemini(promptText) {
       })
     });
 
-    if (!response.ok) {
-      throw new Error(`Gemini HTTP ${response.status}`);
-    }
     const data = await response.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    return text ? text.trim() : null;
+    if (!response.ok) {
+      throw new Error(data?.error?.message || `Gemini HTTP ${response.status}`);
+    }
+
+    const text = data?.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text || '')
+      .join('')
+      .trim();
+    if (!text) {
+      const reason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason;
+      throw new Error(reason
+        ? `Gemini returned no answer (${reason}).`
+        : 'Gemini returned no answer. Check the key, API access, and quota.');
+    }
+    return text;
   } finally {
     clearTimeout(timeout);
   }
@@ -247,7 +257,6 @@ export async function generateMicroStepsWithAI(task) {
 
   try {
     const raw = await callGemini(prompt);
-    if (!raw) return localFallback;
     const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
     const parsed = JSON.parse(cleaned);
     if (Array.isArray(parsed.steps) && parsed.steps.length >= 2) {
@@ -257,11 +266,12 @@ export async function generateMicroStepsWithAI(task) {
         steps: parsed.steps.slice(0, 3).map(String)
       };
     }
-    return localFallback;
-  } catch {
+    throw new Error('Gemini response did not include at least two starter steps.');
+  } catch (error) {
     return {
       ...localFallback,
-      source: 'Smart Behavioral Engine (Fallback)'
+      source: 'Smart Behavioral Engine (Fallback)',
+      warning: error instanceof Error ? error.message : String(error)
     };
   }
 }
@@ -280,12 +290,22 @@ export async function askAiCoach(userQuestion) {
       if (!excuses.length) {
         return {
           source: 'Smart Behavioral Engine (Offline)',
-          reply: `You have 0 postponed excuses logged so far! Keep protecting your ${getPrefs().streak}-day streak by tackling "${rec ? rec.name : 'your next task'}" early.`
+          reply: `You have no postponed excuses logged yet. ${rec ? `Start "${rec.name}" with a five-minute first step, then log what gets in the way if you postpone it.` : 'Log a reason if you postpone a task so I can help identify patterns.'}`
         };
       }
       return {
         source: 'Smart Behavioral Engine (Offline)',
         reply: `Your most frequent excuse is "${analysis.topExcuse}" (${analysis.topExcuseCount}x). ${analysis.diagnosis} Strategy: ${analysis.strategy}`
+      };
+    }
+
+    if (/consisten|motivat|routine|habit|discipline/.test(lower)) {
+      const taskContext = analysis.pendingTodayCount
+        ? `Your task list shows ${analysis.pendingTodayCount} unfinished task${analysis.pendingTodayCount === 1 ? '' : 's'} today${analysis.overdueTodayCount ? `, including ${analysis.overdueTodayCount} overdue` : ''}.`
+        : 'Your task list alone can’t show what is making consistency difficult.';
+      return {
+        source: 'Smart Behavioral Engine (Offline)',
+        reply: `${taskContext} Consistency often improves when you rely on a small repeatable cue instead of waiting for motivation. ${rec ? `Choose "${rec.name}" and do one five-minute first step at the same time each day.` : 'Choose one small task and set a regular time to begin it.'} Track showing up, not finishing everything.`
       };
     }
 
@@ -316,7 +336,7 @@ export async function askAiCoach(userQuestion) {
     `Top task to do next: ${analysis.recommendedTask ? `${analysis.recommendedTask.name} (${analysis.recommendedTask.priority})` : 'None'}.`,
     `Top excuse: ${analysis.topExcuse || 'None'} (${analysis.topExcuseCount} times). Total tasks: ${tasks.length}.`,
     `User question: "${question}"`,
-    'Respond in 2-4 concise, practical sentences as ANAYNAM AI Coach helping stop procrastination today.'
+    'Answer the user question directly before offering advice. Use only the context provided; do not claim to know causes that the data cannot establish. If context is insufficient, say so and ask one useful follow-up question. Respond in 2-4 concise, practical sentences as ANAYNAM AI Coach helping stop procrastination today.'
   ].join('\n');
 
   try {
@@ -325,10 +345,11 @@ export async function askAiCoach(userQuestion) {
       return { source: 'Google Gemini AI (Live)', reply };
     }
     return buildLocalReply();
-  } catch {
+  } catch (error) {
     return {
       ...buildLocalReply(),
-      source: 'Smart Behavioral Engine (Fallback)'
+      source: 'Smart Behavioral Engine (Fallback)',
+      warning: error instanceof Error ? error.message : String(error)
     };
   }
 }

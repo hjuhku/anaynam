@@ -150,6 +150,7 @@ export function renderAiCoachView(container, ctx) {
     stepsOutput.innerHTML = `
       <div style="font-size:0.78rem; font-weight:700; color:var(--maroon); margin-bottom:4px;">${escapeHtml(res.source)}</div>
       <p style="margin:0 0 8px; font-weight:600;">${escapeHtml(res.pepTalk)}</p>
+      ${res.warning ? `<p role="alert" style="margin:0 0 8px; color:var(--red-dark); font-size:0.86rem;">Gemini request failed: ${escapeHtml(res.warning)}</p>` : ''}
       <ul class="microstep-list">
         ${res.steps.map((s, i) => `
           <li class="microstep-item">
@@ -188,6 +189,7 @@ export function renderAiCoachView(container, ctx) {
       <div class="card card-sm" style="background:var(--input-bg);">
         <div style="font-size:0.76rem; font-weight:700; color:var(--maroon); margin-bottom:4px;">${escapeHtml(res.source)}</div>
         <p style="margin:0; line-height:1.55;">${escapeHtml(res.reply)}</p>
+        ${res.warning ? `<p role="alert" style="margin:8px 0 0; color:var(--red-dark); font-size:0.86rem;">Gemini request failed: ${escapeHtml(res.warning)}</p>` : ''}
       </div>
     `;
   };
